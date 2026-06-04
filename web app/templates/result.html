@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Truth Ledger - Verification Results</title>
+    <!-- Vintage Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NEWSPAPER WRAPPER -->
+    <div class="newspaper-wrapper">
+        
+        <!-- HERO MASTHEAD BANNER -->
+        <header class="masthead-container">
+            <div class="masthead-top">
+                <span>Weather: Dynamic Truth Under Examination</span>
+                <span>Est. 2026</span>
+                <span>Special AI Extra Edition</span>
+            </div>
+            
+            <h1 class="masthead-title">The Truth Ledger</h1>
+            <div class="headline-sub" style="margin-bottom: 8px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.95rem;">
+                "An Independent Record of Facts, Data, and Machine Intelligence"
+            </div>
+            <div class="headline-sub" style="margin-bottom: 15px; font-style: italic; font-size: 0.9rem; color: var(--ink-faded);">
+                Special Investigative Edition: Machine Learning vs RoBERTa
+            </div>
+
+            <div class="masthead-meta">
+                <span>Vol. I (Extra)</span>
+                <span class="dynamic-date">WEDNESDAY, JUNE 4, 2026</span>
+                <span>Price 5¢</span>
+            </div>
+        </header>
+
+        <!-- VERDICT SECTION -->
+        <section style="text-align: center; margin-top: 20px;">
+            {% if result.prediction == "Fake" %}
+            <h2 class="headline-large" style="color: var(--accent-red);">Scandalous Fabrication Unmasked by the Press!</h2>
+            <div class="headline-sub">Verification Engine Exposes False Propaganda Under Rigorous Review</div>
+            
+            <div class="verdict-box">
+                <div class="verdict-stamp stamp-fake">Fake News</div>
+            </div>
+            {% else %}
+            <h2 class="headline-large" style="color: var(--accent-green);">The Truth Declared: Article Stands as Authentic!</h2>
+            <div class="headline-sub">Investigative Analysis Verifies Facts and Historical Records</div>
+            
+            <div class="verdict-box">
+                <div class="verdict-stamp stamp-verified">Verified</div>
+            </div>
+            {% endif %}
+            
+            <hr class="double-rule">
+        </section>
+
+        <!-- RESULTS DETAILS GRID -->
+        <main class="results-grid">
+            
+            <!-- LEFT COLUMN: SUBMITTED TEXT DISPLAY -->
+            <section>
+                <h3 style="text-transform: uppercase; font-size: 1.2rem; border-bottom: 1px solid var(--border-sep); padding-bottom: 5px; letter-spacing: 0.5px;">Submitted Press Copy</h3>
+                
+                <div class="result-text-panel">
+                    <p class="drop-cap" style="margin: 0;">{{ input_text }}</p>
+                </div>
+
+                <p style="text-align: justify; font-size: 0.95rem;">
+                    The text displayed above was intercepted and passed through our carbon typesetter to detect anomalies in syntax, word associations, and styling markers. Our mechanical sorting system has catalogued this article in accordance with the metrics documented in the adjacent ledger panel.
+                </p>
+                
+                <div style="margin-top: 30px;">
+                    <a href="{{ url_for('index') }}" class="typewriter-btn typewriter-btn-secondary">← Return to Newsroom</a>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: SCORE LEDGER -->
+            <aside>
+                <div class="sidebar-panel">
+                    <h3>Verification Ledger</h3>
+                    
+                    <table class="stats-table">
+                        <tr>
+                            <td>Verification Engine:</td>
+                            <td class="val" style="font-weight: bold; text-transform: uppercase;">{{ result.model_name }}</td>
+                        </tr>
+                        <tr>
+                            <td>Primary Verdict:</td>
+                            <td class="val" style="font-weight: bold; text-transform: uppercase; color: {% if result.prediction == 'Fake' %}var(--accent-red){% else %}var(--accent-green){% endif %};">
+                                {{ result.prediction }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Confidence Level:</td>
+                            <td class="val" style="font-weight: bold;">{{ (result.confidence * 100) | round(2) }}%</td>
+                        </tr>
+                    </table>
+
+                    <div class="meter-container">
+                        <hr class="thin-rule">
+                        <h4 style="text-transform: uppercase; font-size: 0.9rem; margin: 10px 0 10px 0; text-align: center;">Authenticity Distribution</h4>
+                        
+                        <!-- REAL METER -->
+                        <div style="margin-bottom: 12px;">
+                            <div class="meter-bar-label">
+                                <span>Real Probability</span>
+                                <span>{{ (result.probabilities.real * 100) | round(2) }}%</span>
+                            </div>
+                            <div class="meter-bar-bg">
+                                <div class="meter-bar-fill real" style="width: {{ result.probabilities.real * 100 }}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- FAKE METER -->
+                        <div>
+                            <div class="meter-bar-label">
+                                <span>Fake Probability</span>
+                                <span>{{ (result.probabilities.fake * 100) | round(2) }}%</span>
+                            </div>
+                            <div class="meter-bar-bg">
+                                <div class="meter-bar-fill fake" style="width: {{ result.probabilities.fake * 100 }}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- FOOTER double-rule -->
+        <footer style="margin-top: 40px; text-align: center; border-top: 1px solid var(--border-sep); padding-top: 20px;">
+            <p style="font-family: 'Special Elite', monospace; font-size: 0.9rem; color: var(--ink-dark); margin: 0 0 5px 0; text-transform: uppercase;">
+                Printed by The Truth Ledger Press
+            </p>
+            <p style="font-family: 'Special Elite', monospace; font-size: 0.8rem; color: var(--ink-faded); margin: 0;">
+                Est. 2026 • OFFICE OF THE TRUTH LEDGER • COGNITIVE SCIENCE DIVISION
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Interactive script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

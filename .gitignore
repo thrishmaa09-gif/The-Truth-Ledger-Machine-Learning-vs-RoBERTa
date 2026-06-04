@@ -1,0 +1,28 @@
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python compiled cache
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs and debugs
+*.log
+.system_generated/
+scratch/
+
+# IDE / User configs
+.vscode/
+.idea/
+.gemini/
+
+# Large Model Weights (Excluded from Git due to size)
+models/roberta_model/
+roberta_checkpoints/
+
+# System specific files
+.DS_Store
+Thumbs.db

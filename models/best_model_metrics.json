@@ -1,0 +1,33 @@
+{
+    "champion": "Random Forest",
+    "champion_metrics": {
+        "accuracy": 0.9973614775725593,
+        "precision": 0.9982855743325986,
+        "recall": 0.9973085392708588,
+        "f1_score": 0.997796817625459,
+        "training_time_seconds": 8.161526918411255
+    },
+    "all_models_comparison": {
+        "Logistic Regression": {
+            "accuracy": 0.9901788331867487,
+            "precision": 0.992405683488486,
+            "recall": 0.9911915830682653,
+            "f1_score": 0.9917982617211409,
+            "training_time_seconds": 0.40406155586242676
+        },
+        "Linear SVM": {
+            "accuracy": 0.9953092934623278,
+            "precision": 0.996328029375765,
+            "recall": 0.9958404697822364,
+            "f1_score": 0.996084189916789,
+            "training_time_seconds": 1.4594027996063232
+        },
+        "Random Forest": {
+            "accuracy": 0.9973614775725593,
+            "precision": 0.9982855743325986,
+            "recall": 0.9973085392708588,
+            "f1_score": 0.997796817625459,
+            "training_time_seconds": 8.161526918411255
+        }
+    }
+}

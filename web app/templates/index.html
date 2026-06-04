@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Truth Ledger - 1920s Fake News Detector</title>
+    <!-- Vintage Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- PRINTING PRESS LOADING OVERLAY -->
+    <div id="press-overlay" class="press-overlay">
+        <div class="press-animation">
+            <div class="press-roller"></div>
+            <div class="press-paper">
+                <div class="press-paper-text">
+                    THE TRUTH LEDGER TRUTH LEDGER TRUTH LEDGER TRUTH LEDGER
+                    EXTRA EXTRA EXTRA EXTRA EXTRA EXTRA EXTRA EXTRA EXTRA
+                    TRUTH DETECTED TRUTH DETECTED TRUTH DETECTED TRUTH DET
+                </div>
+            </div>
+        </div>
+        <div class="press-status-title">Running the Presses</div>
+        <div id="press-status-sub" class="press-status-sub">PREPARING METALLIC LEAD TYPE...</div>
+    </div>
+
+    <!-- NEWSPAPER WRAPPER -->
+    <div class="newspaper-wrapper">
+        
+        <!-- HERO MASTHEAD BANNER -->
+        <header class="masthead-container">
+            <div class="masthead-top">
+                <span>Weather: Dynamic Truth Under Examination</span>
+                <span>Est. 2026</span>
+                <span>Special AI Edition</span>
+            </div>
+            
+            <h1 class="masthead-title">The Truth Ledger</h1>
+            <div class="headline-sub" style="margin-bottom: 8px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.95rem;">
+                "An Independent Record of Facts, Data, and Machine Intelligence"
+            </div>
+            <div class="headline-sub" style="margin-bottom: 15px; font-style: italic; font-size: 0.9rem; color: var(--ink-faded);">
+                Special Investigative Edition: Machine Learning vs RoBERTa
+            </div>
+
+            <div class="masthead-meta">
+                <span>Vol. I</span>
+                <span class="dynamic-date">WEDNESDAY, JUNE 4, 2026</span>
+                <span>Price 5¢</span>
+            </div>
+        </header>
+
+        <!-- MAIN HEADLINE -->
+        <section>
+            <h2 class="headline-large">THE GREAT INVESTIGATION INTO TRUTH</h2>
+            <div class="headline-sub">Can Traditional Machine Learning Outperform Modern Transformer Models?</div>
+            <hr class="double-rule">
+        </section>
+
+        <!-- FRONT PAGE LAYOUT GRID -->
+        <main class="newspaper-grid">
+            
+            <!-- LEFT COLUMN (2/3 Width): FEATURE STORY & FORM -->
+            <section>
+                <!-- EDITOR'S FEATURE STORY -->
+                <div class="editor-feature-story">
+                    <h3 class="editor-feature-story-title">Editor's Feature Story</h3>
+                    <p class="drop-cap" style="margin-top: 0;">
+                        This edition chronicles an extensive investigation into misinformation detection using over 39,000 news articles. Reporters examined Logistic Regression, Linear SVM, Random Forest, and RoBERTa to determine which analytical bureau most accurately separates fact from fiction. By parsing vocabulary patterns and examining cross-validation criteria, this project evaluates print reliability at a scale never before attempted in our pressroom.
+                    </p>
+                </div>
+
+                {% if error %}
+                <div class="error-panel">
+                    <strong>[MECHANICAL ERROR]</strong> {{ error }}
+                </div>
+                {% endif %}
+
+                <!-- FORM PANEL: SUBMIT A STORY FOR INVESTIGATION -->
+                <div class="press-form-container">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--border-sep); padding-bottom: 6px;">
+                        Submit a Story for Investigation
+                    </h3>
+                    <form id="press-form" action="{{ url_for('predict') }}" method="POST">
+                        <div class="form-group">
+                            <label class="typewriter-label" for="text">Enter Article Text for Verification:</label>
+                            <textarea id="text" name="text" class="typewriter-textarea" placeholder="Paste article content to examine..." required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="model-select-wrapper">
+                                <label class="typewriter-label" for="model_type">Choose an Investigative Bureau:</label>
+                                <select id="model_type" name="model_type" class="typewriter-select">
+                                    <option value="random_forest" selected>The Statistical Bureau (Champion)</option>
+                                    <option value="roberta">The Neural Correspondent</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="typewriter-btn">Run Verification</button>
+                        </div>
+                    </form>
+                </div>
+
+                <hr class="thin-rule" style="margin: 25px 0;">
+
+                <!-- THE GREAT MODEL RACE BANNER -->
+                <div class="chief-investigator-banner">
+                    <h3>Random Forest Crowned Chief Investigator</h3>
+                    <p>
+                        After a rigorous review of all submitted evidence, the editorial board selected Random Forest as the official investigative bureau. It achieved an F1 Score of 99.78%, outperforming Logistic Regression, Linear SVM, and RoBERTa on the deduplicated dataset. The bureau demonstrates impeccable accuracy in separating newsroom fabrications from authentic wire reports.
+                    </p>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN (1/3 Width): PERSISTENT SIDEBAR -->
+            <aside>
+                <div class="sidebar-panel">
+                    <h3>Editor's Note</h3>
+                    <p style="font-size: 0.95rem; text-align: justify; margin-top: 5px;">
+                        <em>To the Readers of the Ledger,</em>
+                    </p>
+                    <p style="font-size: 0.95rem; text-align: justify; margin-bottom: 15px;">
+                        This volume publishes the complete logs of our machine learning investigation. To maintain absolute integrity, our reporters discovered and removed 1,791 leaked overlapping articles from the validation sheets. Our findings are summarized in the records below.
+                    </p>
+                    
+                    <h4 style="margin: 15px 0 5px 0; text-transform: uppercase; font-size: 0.95rem; border-bottom: 2px solid var(--border-sep); padding-bottom: 5px; letter-spacing: 0.5px; text-align: center;">
+                        Investigation Stats
+                    </h4>
+                    <table class="stats-table">
+                        <tr>
+                            <td>Original Articles:</td>
+                            <td class="val">45,386</td>
+                        </tr>
+                        <tr>
+                            <td>Leakage Removed:</td>
+                            <td class="val">1,791</td>
+                        </tr>
+                        <tr>
+                            <td>Training Articles:</td>
+                            <td class="val">32,587</td>
+                        </tr>
+                        <tr>
+                            <td>Testing Articles:</td>
+                            <td class="val">6,822</td>
+                        </tr>
+                        <tr>
+                            <td>Champion Model:</td>
+                            <td class="val">Random Forest</td>
+                        </tr>
+                        <tr>
+                            <td>F1 Score:</td>
+                            <td class="val">99.78%</td>
+                        </tr>
+                        <tr>
+                            <td>RoBERTa F1:</td>
+                            <td class="val">94.54%</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="sidebar-panel" style="margin-top: 25px;">
+                    <h3>Newsroom Archives</h3>
+                    <p style="font-size: 0.92rem; text-align: justify;">
+                        Our database comprises historical press wires from leading news houses. Post-deduplication, the text sets preserve genuine stylistic variability while eliminating duplication bias.
+                    </p>
+                </div>
+
+                <div class="sidebar-panel" style="margin-top: 25px;">
+                    <h3>Language Investigation</h3>
+                    <p style="font-size: 0.92rem; text-align: justify;">
+                        The Language Bureau analyzed word distributions to uncover hidden tropes. Authentic reports tend to lean on factual transcripts and specific dates, while fabricated drafts often contain generic emotional vocabularies.
+                    </p>
+                </div>
+
+                <div class="sidebar-panel" style="margin-top: 25px;">
+                    <h3>Verdict Board</h3>
+                    <p style="font-size: 0.92rem; text-align: justify;">
+                        The Verdict Review Board oversees classifications. Results are checked using cross-validation F1-scores, precision ratios, recall percentages, and ROC-AUC curves.
+                    </p>
+                </div>
+            </aside>
+        </main>
+
+        <!-- DEDICATED FULL-WIDTH RESEARCH ARCHIVES SECTION -->
+        <section class="archive-section" id="research-archives" style="margin-top: 40px; border-top: 4px double var(--border-sep); padding-top: 25px;">
+            <h3 class="archive-title" style="font-size: 2.2rem; font-family: 'Playfair Display', serif; font-weight: 900; letter-spacing: 2px;">
+                Research Archives
+            </h3>
+            <p style="text-align: center; font-style: italic; color: var(--ink-faded); max-width: 800px; margin: 0 auto 30px auto; font-size: 1.05rem;">
+                Official documents, distributions, and performance validation logs compiled by the Truth Ledger Press Board of Examiners.
+            </p>
+            
+            <div class="card-grid">
+                
+                <!-- CARD 1: PERFECTLY BALANCED NEWSROOM -->
+                <div class="newspaper-card">
+                    <h4 class="newspaper-card-title">The Balance of Truth: An Equal Playing Field</h4>
+                    <img src="{{ url_for('static', filename='images/label_distribution.png') }}" alt="Label Distribution Chart">
+                    <p class="newspaper-card-caption" style="margin-bottom: 10px;">
+                        An analysis of the database reveals a perfect equilibrium between authentic reports and fabricated drafts.
+                    </p>
+                    <p style="font-style: italic; font-size: 0.85rem; color: var(--ink-faded); margin: 0; border-top: 1px dashed rgba(60,54,47,0.25); padding-top: 5px;">
+                        Fig 1: Class distribution showing 50/50 split across all archived news sheets.
+                    </p>
+                </div>
+
+                <!-- CARD 2: ARTICLE LENGTH INVESTIGATION -->
+                <div class="newspaper-card">
+                    <h4 class="newspaper-card-title">Length of Story: A Measure of Literary Style</h4>
+                    <img src="{{ url_for('static', filename='images/word_count_histogram.png') }}" alt="Word Count Histogram">
+                    <p class="newspaper-card-caption" style="margin-bottom: 10px;">
+                        Detailed histograms capture length characteristics of verified wires versus deceptive bulletins.
+                    </p>
+                    <p style="font-style: italic; font-size: 0.85rem; color: var(--ink-faded); margin: 0; border-top: 1px dashed rgba(60,54,47,0.25); padding-top: 5px;">
+                        Fig 2: Frequency distribution of article word counts across authentic and fake categories.
+                    </p>
+                </div>
+
+                <!-- CARD 3: WORDS THAT SHAPED THE STORY -->
+                <div class="newspaper-card">
+                    <h4 class="newspaper-card-title">Vocabularies that Define Critical Chronicles</h4>
+                    <img src="{{ url_for('static', filename='images/frequent_words.png') }}" alt="Top Frequent Words">
+                    <p class="newspaper-card-caption" style="margin-bottom: 10px;">
+                        The most recurring terms highlight the semantic signature of honest wire reporting versus rumor campaigns.
+                    </p>
+                    <p style="font-style: italic; font-size: 0.85rem; color: var(--ink-faded); margin: 0; border-top: 1px dashed rgba(60,54,47,0.25); padding-top: 5px;">
+                        Fig 3: Comparison of top 15 vocabulary items showing language usage contrasts.
+                    </p>
+                </div>
+
+                <!-- CARD 4: THE GREAT MODEL RACE -->
+                <div class="newspaper-card">
+                    <h4 class="newspaper-card-title">The Great Race for Predictive Efficiency</h4>
+                    <img src="{{ url_for('static', filename='images/model_comparison_comparison.png') }}" alt="Model Comparison Chart">
+                    <p class="newspaper-card-caption" style="margin-bottom: 10px;">
+                        F1 scores compared directly against training durations demonstrate the massive efficiency margins of statistical engines on CPU hardware.
+                    </p>
+                    <p style="font-style: italic; font-size: 0.85rem; color: var(--ink-faded); margin: 0; border-top: 1px dashed rgba(60,54,47,0.25); padding-top: 5px;">
+                        Fig 4: Comparison of traditional classifiers against RoBERTa on logarithmic training time scale.
+                    </p>
+                </div>
+
+                <!-- CARD 5: INSIDE THE VERDICT ENGINE -->
+                <div class="newspaper-card">
+                    <h4 class="newspaper-card-title">Chief Investigator's Verdict Accuracy Reviewed</h4>
+                    <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix Heatmap">
+                    <p class="newspaper-card-caption" style="margin-bottom: 10px;">
+                        This error grid displays correct verifications against rare misjudgments for the selected champion classifier.
+                    </p>
+                    <p style="font-style: italic; font-size: 0.85rem; color: var(--ink-faded); margin: 0; border-top: 1px dashed rgba(60,54,47,0.25); padding-top: 5px;">
+                        Fig 5: Confusion matrix showing true positives and false positives for the Random Forest model.
+                    </p>
+                </div>
+
+                <!-- CARD 6: MEASURING TRUST -->
+                <div class="newspaper-card">
+                    <h4 class="newspaper-card-title">Measuring Reliability Across All Decision Margins</h4>
+                    <img src="{{ url_for('static', filename='images/roc_curve.png') }}" alt="ROC Curve">
+                    <p class="newspaper-card-caption" style="margin-bottom: 10px;">
+                        The ROC curve plots true-positive rate against false-positive rate, validating high model sensitivity.
+                    </p>
+                    <p style="font-style: italic; font-size: 0.85rem; color: var(--ink-faded); margin: 0; border-top: 1px dashed rgba(60,54,47,0.25); padding-top: 5px;">
+                        Fig 6: Receiver Operating Characteristic (ROC) curve showing 99.99% area under curve.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER double-rule -->
+        <footer style="margin-top: 40px; text-align: center; border-top: 1px solid var(--border-sep); padding-top: 20px;">
+            <p style="font-family: 'Special Elite', monospace; font-size: 0.9rem; color: var(--ink-dark); margin: 0 0 5px 0; text-transform: uppercase;">
+                Printed by The Truth Ledger Press
+            </p>
+            <p style="font-family: 'Special Elite', monospace; font-size: 0.8rem; color: var(--ink-faded); margin: 0;">
+                Est. 2026 • OFFICE OF ADVANCED AGENTIC COMPUTING • REG. DOCKET 1926-06
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Interactive script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

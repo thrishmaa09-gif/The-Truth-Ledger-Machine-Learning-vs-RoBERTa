@@ -1,0 +1,16 @@
+=== CLASSIFICATION REPORT ===
+              precision    recall  f1-score   support
+
+    Fake (0)     0.9960    0.9974    0.9967      2735
+    Real (1)     0.9983    0.9973    0.9978      4087
+
+    accuracy                         0.9974      6822
+   macro avg     0.9971    0.9974    0.9973      6822
+weighted avg     0.9974    0.9974    0.9974      6822
+
+=== DETAILED METRICS ===
+ACCURACY: 0.997361
+PRECISION: 0.998286
+RECALL: 0.997309
+F1_SCORE: 0.997797
+ROC_AUC: 0.999857

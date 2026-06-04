@@ -1,0 +1,722 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=UnifrakturMaguntia&display=swap');
+
+/* --- DESIGN SYSTEM TOKENS --- */
+:root {
+    --ink-dark: #221e1a;        /* Soft vintage ink black */
+    --ink-faded: #4c443c;       /* Distressed type/secondary text */
+    --paper-base: #f0e6cf;      /* Fallback warm paper cream */
+    --accent-red: #8c1d1d;      /* FAKE NEWS stamp burgundy */
+    --accent-green: #1d5f3a;    /* VERIFIED stamp dark forest green */
+    --border-sep: #3c362f;      /* Borders and rules color */
+}
+
+/* --- BASE & LAYOUT --- */
+body {
+    background-color: var(--paper-base);
+    background-image: url('../paper_texture.png');
+    background-repeat: repeat;
+    background-attachment: fixed;
+    color: var(--ink-dark);
+    font-family: 'Old Standard TT', Georgia, serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    font-size: 1.05rem;
+    box-sizing: border-box;
+    text-shadow: 0.2px 0.2px 0.2px rgba(0,0,0,0.15);
+}
+
+.newspaper-wrapper {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid rgba(60, 54, 47, 0.25);
+    background: rgba(253, 250, 242, 0.4); /* Subtly soften background texture */
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+/* --- SEPARATORS AND RULES --- */
+hr.double-rule {
+    border: none;
+    border-top: 4px double var(--border-sep);
+    height: 0;
+    margin: 15px 0;
+}
+
+hr.thin-rule {
+    border: none;
+    border-top: 1px solid var(--border-sep);
+    height: 0;
+    margin: 10px 0;
+}
+
+.thick-thin-rules {
+    border-top: 4px solid var(--border-sep);
+    border-bottom: 1px solid var(--border-sep);
+    padding: 3px 0;
+    margin: 10px 0;
+}
+
+/* --- NEWSPAPER MASTHEAD --- */
+.masthead-container {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.masthead-top {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+
+.masthead-title {
+    font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif;
+    font-size: 4.8rem;
+    font-weight: normal;
+    margin: 5px 0;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    color: var(--ink-dark);
+}
+
+.masthead-meta {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    border-top: 2px solid var(--border-sep);
+    border-bottom: 2px solid var(--border-sep);
+    text-transform: uppercase;
+}
+
+/* --- TYPOGRAPHY UTILITIES --- */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    color: var(--ink-dark);
+    margin-top: 0;
+}
+
+.headline-large {
+    font-size: 2.8rem;
+    line-height: 1.1;
+    text-align: center;
+    margin: 20px 0 15px 0;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.headline-sub {
+    font-size: 1.3rem;
+    font-style: italic;
+    text-align: center;
+    color: var(--ink-faded);
+    margin-bottom: 25px;
+    font-family: 'Old Standard TT', Georgia, serif;
+}
+
+.drop-cap::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    float: left;
+    line-height: 0.8;
+    padding-right: 8px;
+    padding-top: 4px;
+    font-weight: 900;
+    color: var(--ink-dark);
+}
+
+/* --- MULTI-COLUMN LAYOUT --- */
+.newspaper-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.newspaper-columns {
+    column-count: 3;
+    column-gap: 24px;
+    column-rule: 1px solid rgba(60, 54, 47, 0.2);
+    text-align: justify;
+}
+
+.column-block {
+    break-inside: avoid;
+    margin-bottom: 20px;
+}
+
+/* --- SIDEBAR / PANELS --- */
+.sidebar-panel {
+    border: 1px solid var(--border-sep);
+    padding: 15px;
+    background: rgba(244, 235, 208, 0.3);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+}
+
+.sidebar-panel h3 {
+    font-size: 1.25rem;
+    text-align: center;
+    border-bottom: 2px solid var(--border-sep);
+    padding-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.stats-table td {
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(60, 54, 47, 0.25);
+}
+
+.stats-table td.val {
+    text-align: right;
+    font-weight: bold;
+}
+
+/* --- TYPEWRITER FORM CONTROLS --- */
+.press-form-container {
+    background: rgba(255, 252, 245, 0.5);
+    border: 1px solid var(--border-sep);
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.08);
+}
+
+.typewriter-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.typewriter-textarea {
+    width: 100%;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #7c6c5a;
+    border-bottom: 3px dashed #7c6c5a;
+    box-shadow: inset 1px 1px 5px rgba(0,0,0,0.05);
+    padding: 15px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--ink-dark);
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.typewriter-textarea:focus {
+    background: #fffefb;
+    border-color: var(--ink-dark);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.model-select-wrapper {
+    flex-grow: 1;
+}
+
+.typewriter-select {
+    width: 100%;
+    padding: 10px;
+    font-family: 'Special Elite', monospace;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border-sep);
+    color: var(--ink-dark);
+    font-size: 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.typewriter-btn {
+    font-family: 'Special Elite', monospace;
+    font-size: 1.1rem;
+    background: #2b2723;
+    color: #fdfaf2;
+    padding: 12px 25px;
+    border: 2px solid #2b2723;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+    transition: all 0.1s;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.typewriter-btn:hover {
+    background: #403b36;
+}
+
+.typewriter-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.typewriter-btn-secondary {
+    background: transparent;
+    color: var(--ink-dark);
+    border-color: var(--ink-dark);
+    box-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+    font-size: 0.95rem;
+    padding: 8px 18px;
+    text-decoration: none;
+}
+
+.typewriter-btn-secondary:hover {
+    background: rgba(60, 54, 47, 0.05);
+}
+
+/* --- VERDICT BADGES (INK STAMPS) --- */
+.verdict-box {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.verdict-stamp {
+    display: inline-block;
+    padding: 8px 30px;
+    font-family: 'Special Elite', monospace;
+    font-size: 2.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 5px solid;
+    border-radius: 6px;
+    opacity: 0.9;
+    letter-spacing: 2px;
+    text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.15);
+    background-color: rgba(253, 250, 242, 0.6);
+    user-select: none;
+    animation: stamp-slam 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.stamp-verified {
+    color: var(--accent-green);
+    border-color: var(--accent-green);
+    transform: rotate(-8deg);
+    box-shadow: 0 0 0 3px var(--accent-green), inset 0 0 0 1px var(--accent-green);
+}
+
+.stamp-fake {
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+    transform: rotate(-12deg);
+    box-shadow: 0 0 0 3px var(--accent-red), inset 0 0 0 1px var(--accent-red);
+}
+
+/* Rubber Stamp Press Slam Animation */
+@keyframes stamp-slam {
+    0% {
+        transform: scale(2.8) rotate(-35deg);
+        opacity: 0;
+        filter: blur(5px);
+    }
+    70% {
+        transform: scale(0.95) rotate(-15deg);
+        opacity: 0.9;
+        filter: blur(0px);
+    }
+    100% {
+        /* Ends on default rotation depending on class */
+        transform: scale(1);
+    }
+}
+
+/* --- ARCHIVE SECTION --- */
+.archive-section {
+    margin-top: 30px;
+    border-top: 4px double var(--border-sep);
+    padding-top: 20px;
+}
+
+.archive-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.archive-panel {
+    text-align: justify;
+    font-size: 0.95rem;
+}
+
+.archive-panel h4 {
+    border-bottom: 1px solid var(--border-sep);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+}
+
+/* --- ERROR DISPLAY --- */
+.error-panel {
+    background: rgba(140, 29, 29, 0.08);
+    border: 1px solid var(--accent-red);
+    color: var(--accent-red);
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.95rem;
+}
+
+/* --- PRINTING PRESS LOADING OVERLAY --- */
+.press-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--paper-base);
+    background-image: url('../paper_texture.png');
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    transition: opacity 0.3s;
+}
+
+.press-overlay.active {
+    display: flex;
+}
+
+.press-animation {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 25px;
+    border: 4px solid var(--ink-dark);
+    background: rgba(255, 252, 245, 0.4);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.press-roller {
+    width: 110px;
+    height: 35px;
+    border-radius: 18px;
+    border: 3px solid var(--ink-dark);
+    position: absolute;
+    top: 50px;
+    left: 12px;
+    animation: rotate-roller 1.2s linear infinite;
+    background: repeating-linear-gradient(
+        45deg,
+        #403b36,
+        #403b36 8px,
+        #2b2723 8px,
+        #2b2723 16px
+    );
+}
+
+.press-paper {
+    width: 80px;
+    height: 110px;
+    background: #fcf9f2;
+    border: 2px solid var(--ink-dark);
+    position: absolute;
+    top: -30px;
+    left: 28px;
+    animation: feed-paper 1.8s ease-in-out infinite;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+}
+
+.press-paper-text {
+    font-size: 6px;
+    line-height: 1.4;
+    padding: 8px;
+    color: var(--ink-faded);
+    overflow: hidden;
+    height: 100%;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+@keyframes rotate-roller {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes feed-paper {
+    0% {
+        transform: translateY(90px) scaleY(0.1);
+        opacity: 0;
+    }
+    40% {
+        transform: translateY(20px) scaleY(1);
+        opacity: 1;
+    }
+    85% {
+        transform: translateY(-40px) scaleY(0.9);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-80px) scaleY(0.5);
+        opacity: 0;
+    }
+}
+
+.press-status-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 5px 0;
+    text-transform: uppercase;
+}
+
+.press-status-sub {
+    font-family: 'Special Elite', monospace;
+    font-size: 1rem;
+    color: var(--ink-faded);
+    letter-spacing: 1px;
+}
+
+/* --- DETAILS IN RESULTS PAGE --- */
+.result-text-panel {
+    border: 1px solid var(--border-sep);
+    background: rgba(255, 255, 255, 0.4);
+    padding: 20px;
+    margin-bottom: 25px;
+    max-height: 250px;
+    overflow-y: auto;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: justify;
+    box-sizing: border-box;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+.meter-container {
+    margin-top: 15px;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.9rem;
+}
+
+.meter-bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.meter-bar-bg {
+    height: 14px;
+    background: rgba(60, 54, 47, 0.15);
+    border: 1px solid var(--border-sep);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.meter-bar-fill {
+    height: 100%;
+    background: var(--ink-dark);
+}
+
+.meter-bar-fill.real {
+    background: var(--accent-green);
+}
+
+.meter-bar-fill.fake {
+    background: var(--accent-red);
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 900px) {
+    .newspaper-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .newspaper-columns {
+        column-count: 2;
+    }
+    
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .newspaper-wrapper {
+        margin: 10px;
+        padding: 12px;
+        border-width: 1px;
+    }
+
+    .masthead-title {
+        font-size: 2.8rem;
+    }
+    
+    .masthead-meta {
+        font-size: 0.7rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+    }
+    
+    .newspaper-columns {
+        column-count: 1;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    
+    .headline-large {
+        font-size: 1.8rem;
+    }
+
+    .verdict-stamp {
+        font-size: 2rem !important;
+        padding: 6px 20px !important;
+    }
+
+    .stats-table {
+        font-size: 0.85rem;
+    }
+
+    .typewriter-textarea {
+        height: 140px;
+        font-size: 1rem;
+    }
+}
+
+/* --- BRANDING UPGRADE STYLES --- */
+.editor-feature-story {
+    border-bottom: 2px solid var(--border-sep);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.editor-feature-story-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-sep);
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.chief-investigator-banner {
+    border: 4px double var(--border-sep);
+    padding: 18px;
+    margin: 20px 0 25px 0;
+    background: rgba(244, 235, 208, 0.25);
+    box-sizing: border-box;
+}
+
+.chief-investigator-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.chief-investigator-banner p {
+    font-family: 'Old Standard TT', serif;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin: 0;
+    text-align: justify;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.newspaper-card {
+    border: 1px solid var(--border-sep);
+    padding: 15px;
+    background: rgba(255, 252, 245, 0.4);
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.newspaper-card img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid rgba(60, 54, 47, 0.18);
+    margin-bottom: 12px;
+    filter: sepia(0.25) contrast(1.05) brightness(0.97);
+}
+
+.newspaper-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-sep);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.newspaper-card-caption {
+    font-family: 'Old Standard TT', Georgia, serif;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    text-align: justify;
+    margin: 0;
+}
